@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive Origin | The Fool's Cathedral</title>
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --container-bg: rgba(22, 26, 34, 0.8);
+            --accent-color: #7a52cc;
+            --accent-glow: #a380f5;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #2d3748;
+            --nav-height: 60px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: linear-gradient(rgba(13, 15, 18, 0.85), rgba(13, 15, 18, 0.95)), 
+                              url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Simple Fixed Header for context */
+        .navbar {
+            background-color: rgba(22, 26, 34, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: var(--accent-glow);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 850px;
+            margin: calc(var(--nav-height) + 3rem) auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-hero h1 {
+            color: var(--accent-glow);
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px rgba(122, 82, 204, 0.5);
+        }
+
+        .about-hero p {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .content-panel {
+            background-color: var(--container-bg);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--accent-glow);
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 0.4rem;
+            margin-top: 0;
+        }
+
+        .creators-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .creators-grid { grid-template-columns: 1fr; }
+        }
+
+        .profile-card {
+            background-color: rgba(8, 10, 15, 0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 1.2rem;
+            border-radius: 6px;
+        }
+
+        .profile-card h4 {
+            margin: 0 0 0.2rem 0;
+            color: var(--accent-glow);
+        }
+
+        .profile-card span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .profile-card p {
+            margin: 0.8rem 0 0 0;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#">🔮 Return to the Cathedral Mainframe</a>
+    </nav>
+
+    <main>
+        <div class="about-hero">
+            <h1>The Grand Archives</h1>
+            <p>Decoding the mysteries above the gray fog, one sequence blueprint at a time.</p>
+        </div>
+
+        <div class="content-panel">
+            <h2>Our Purpose</h2>
+            <p>The Fool's Cathedral is an informational focal network dedicated to charting historical records, mystical pathways, and geopolitical shifts surrounding the events of the modern Beyonder era. Here, researchers from all sequences can map pathways safely without risking structural corruption or losing mental control.</p>
+        </div>
+
+        <div class="content-panel">
+            <h2>The Archivists</h2>
+            <p>This station is maintained by a loose assembly of sequence acting veterans operating strictly under proxy identities to avoid attention from the Orthodox Churches.</p>
+            
+            <div class="creators-grid">
+                <div class="profile-card">
+                    <h4>Archivist Cuttlefish</h4>
+                    <span>Sequence 2: Scholar of Yore</span>
+                    <p>Responsible for transcribing original historical timelines, divinity systems, and acting formulas from ancient tablets.</p>
+                </div>
+                <div class="profile-card">
+                    <h4>Baboon #407</h4>
+                    <span>Sequence 7: Cryptologist</span>
+                    <p>Handles interface development, security patches against Marauder infiltration, and dynamic map configurations.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Verified Secure Registry. Praise The Fool. 🧐</p>
+    </footer>
+
+</body>
+</html>

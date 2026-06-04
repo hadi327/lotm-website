@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fool's Cathedral | Lord of the Mysteries Fanpage</title>
+    <style>
+        /* --- Dark Mystical Theme --- */
+        :root {
+            --bg-color: #0d0f12;
+            --container-bg: #161a22;
+            --accent-color: #7a52cc;
+            --accent-glow: #a380f5;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #2d3748;
+            --nav-height: 60px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(22, 26, 34, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            height: var(--nav-height);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-logo {
+            color: var(--accent-glow);
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(122, 82, 204, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-glow);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 180px;
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* --- Header Adjustments --- */
+        header {
+            background: linear-gradient(180deg, rgba(122, 82, 204, 0.15) 0%, rgba(13, 15, 18, 0) 100%);
+            text-align: center;
+            padding: calc(var(--nav-height) + 4rem) 2rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            color: var(--accent-glow);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px rgba(122, 82, 204, 0.6);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: var(--accent-glow);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        /* --- Character Selector Block --- */
+        .char-selector-layout {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .char-selector-layout {
+                flex-direction: column;
+            }
+        }
+
+        .char-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            min-width: 220px;
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar for Tab list */
+        .char-tabs::-webkit-scrollbar { width: 4px; }
+        .char-tabs::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        .char-tab-btn {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .char-tab-btn:hover, .char-tab-btn.active {
+            border-color: var(--accent-color);
+            background-color: rgba(122, 82, 204, 0.1);
+            color: var(--accent-glow);
+            box-shadow: 0 0 10px rgba(122, 82, 204, 0.2);
+        }
+
+        .char-display-panel {
+            flex: 1;
+            display: flex;
+            gap: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            min-height: 320px;
+        }
+
+        @media (max-width: 576px) {
+            .char-display-panel {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .char-portrait-frame {
+            width: 180px;
+            height: 260px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+            flex-shrink: 0;
+            background-color: var(--bg-color);
+        }
+
+        .char-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .char-info-pane h3 {
+            margin-top: 0;
+            color: var(--accent-glow);
+            font-size: 1.5rem;
+        }
+
+        .char-meta-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .char-quote-block {
+            font-style: italic;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 0.8rem;
+            color: #cbd5e1;
+            margin: 1rem 0 0 0;
+        }
+
+        /* --- Hall of Fame Section --- */
+        .fame-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .fame-card {
+            background-color: rgba(13, 15, 18, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fame-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-color);
+        }
+
+        .fame-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 4px 12px rgba(122, 82, 204, 0.15);
+        }
+
+        .fame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .fame-title {
+            color: var(--accent-glow);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .fame-badge {
+            font-size: 0.75rem;
+            background-color: rgba(122, 82, 204, 0.2);
+            color: var(--accent-glow);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            border: 1px solid rgba(122, 82, 204, 0.4);
+        }
+
+        .fame-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .fame-achievement {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        /* --- Interactive Media / Video Block --- */
+        .video-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .video-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .video-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background-color: #000;
+        }
+
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-caption-bar {
+            padding: 1rem;
+        }
+
+        .video-caption-bar h4 {
+            margin: 0 0 0.3rem 0;
+            color: var(--text-color);
+        }
+
+        .video-caption-bar p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Interactive Map Room --- */
+        .map-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .map-bg {
+            width: 100%;
+            display: block;
+            filter: grayscale(30%) sepia(20%) brightness(70%);
+        }
+
+        .map-hotspot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(122, 82, 204, 0.4);
+            border: 2px solid var(--accent-glow);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent-glow);
+            transition: all 0.3s ease;
+        }
+
+        .map-hotspot:hover {
+            background: var(--accent-glow);
+            transform: translate(-50%, -50%) scale(1.3);
+            box-shadow: 0 0 20px #fff;
+        }
+
+        .map-hotspot .tooltip {
+            visibility: hidden;
+            width: 240px;
+            background-color: #0b0d10;
+            color: #fff;
+            text-align: left;
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            padding: 0.8rem;
+            position: absolute;
+            z-index: 10;
+            bottom: 150%;
+            left: 51%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            pointer-events: none;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .map-hotspot .tooltip h4 {
+            margin: 0 0 0.3rem 0;
+            color: var(--accent-glow);
+        }
+
+        .map-hotspot:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        #pin-tingen { top: 35%; left: 45%; }
+        #pin-backlund { top: 55%; left: 52%; }
+        #pin-silver { top: 75%; left: 25%; }
+        /* NEW Spot: Chernobyl location pinpoint */
+        #pin-chernobyl { top: 20%; left: 78%; border-color: #cc5252; box-shadow: 0 0 10px #cc5252; }
+        #pin-chernobyl:hover { background: #cc5252; box-shadow: 0 0 20px #ff7373; }
+
+        /* --- Audio Ambient Widget --- */
+        .audio-ambient-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 2000;
+        }
+        .audio-ambient-player span {
+            font-size: 0.75rem;
+            color: var(--accent-glow);
+            padding-left: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .audio-ambient-player audio {
+            height: 30px;
+            width: 200px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Step 1: Add your image URL here */
+    background-image: url('https://i.pinimg.com/736x/6b/9a/d6/6b9ad621b71e35f7b64c5404fdbd2482.jpg');
+    
+    /* Step 2: Keep it fixed while scrolling */
+    background-attachment: fixed;
+    
+    /* Step 3: Ensure it scales perfectly to cover the screen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+    </style>
+</head>
+<body>
+<div class="content-wrapper">
+    <h1>Welcome to the Cosmos</h1>
+</div>
+
+    <!-- Global Navigation Bar -->
+    <nav class="navbar">
+        <a href="#home" class="nav-logo">🔮 The Fool's Cathedral</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#characters">Characters</a></li>
+            <li><a href="#map-room">Map Room</a></li>
+            <li><a href="#fame-hall">Hall of Fame</a></li>
+            <li><a href="#media">Media</a></li>	
+		<li><a href="aboutpage.html">About</a></li>
+<li><a href="login.html">Login</a></li>
+
+        </ul>
+        <div class="nav-actions">
+            <input type="text" class="search-bar" id="navSearch" placeholder="Search secrets...">
+        </div>
+    </nav>
+
+    <!-- Ambient Audio Widget -->
+    <div class="audio-ambient-player">
+        <span>BGM</span>
+        <audio controls loop src="fool.mp3"></audio>
+    </div>
+
+    <header id="home">
+        <h1>🔮 The Fool’s Cathedral</h1>
+        <p>"The Fool that doesn't belong to this era. The Mysterious Ruler above the gray fog. The King of Yellow and Black who wields good luck."</p>
+    </header>
+
+    <main>
+        <!-- Expanded Character Selector Section -->
+        <section id="characters">
+            <h2>👤 Character Dossier</h2>
+            <p>Select an entity from the list below to reveal their active sequence profile, pathways, and declarations.</p>
+            
+            <div class="char-selector-layout">
+                <div class="char-tabs">
+                    <button class="char-tab-btn active" onclick="switchCharacter('klein', this)">Klein Moretti</button>
+                    <button class="char-tab-btn" onclick="switchCharacter('evernight', this)">Evernight Goddess</button>
+                    <button class="char-tab-btn" onclick="switchCharacter('amon', this)">Amon</button>
+                    <button class="char-tab-btn" onclick="switchCharacter('adam', this)">Adam</button>
+                    <button class="char-tab-btn" onclick="switchCharacter('leonard', this)">Leonard Mitchell</button>
+                    <button class="char-tab-btn" onclick="switchCharacter('audrey', this)">Audrey Hall</button>
+                </div>
+                
+                <div class="char-display-panel">
+                    <div class="char-portrait-frame">
+                        <img id="charPortrait" src="klien.jpeg" alt="Klein Moretti">
+                    </div>
+                    <div class="char-info-pane">
+                        <h3 id="charName">Klein Moretti</h3>
+                        
+                        <div class="char-meta-label">Identity Card</div>
+                        <p id="charIdentity" style="margin: 0.2rem 0 0.8rem 0;">The Fool / Leader of the Tarot Club</p>
+                        
+                        <div class="char-meta-label">Path Allocation</div>
+                        <p id="charPathway" style="margin: 0.2rem 0 0.8rem 0;">Seer Pathway (Sequence 0: The Fool)</p>
+                        
+                        <div class="char-meta-label">Core Declaration</div>
+                        <p id="charQuote" class="char-quote-block">"We are guardians, but also a bunch of miserable wretches that are constantly fighting against danger and madness."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Room with Chernobyl Integration -->
+        <section id="map-room">
+            <h2>🗺️ The Map Room & Ancient Landmarks</h2>
+            <p>Hover over tracking nodes to reveal prominent geopolitical territories, alongside hidden links to the old world baseline.</p>
+            <div class="map-container">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80" alt="World Map" class="map-bg">
+                <div class="map-hotspot" id="pin-tingen"><div class="tooltip"><h4>Tingen City</h4><p>Where it all began. Home of the Nighthawks squad.</p></div></div>
+                <div class="map-hotspot" id="pin-backlund"><div class="tooltip"><h4>Backlund</h4><p>The Capital of Loen, known heavily as the City of Fog.</p></div></div>
+                <div class="map-hotspot" id="pin-silver"><div class="tooltip"><h4>The City of Silver</h4><p>Isolated deep within the Forsaken Land of the Gods.</p></div></div>
+                <!-- NEW Hotspot: Chernobyl -->
+                <div class="map-hotspot" id="pin-chernobyl"><div class="tooltip"><h4>Chernobyl (The Ruined Land)</h4><p>The historical research structure where Amon brought Klein. A terrifying bridge to the true history beneath the fog.</p></div></div>
+            </div>
+         </section>
+
+        <!-- NEW Section: Hall of Fame for Church of the Fool Members -->
+        <section id="fame-hall">
+            <h2>🏆 Hall of Fame: Tarot Club Angels</h2>
+            <p>The legendary core inner circle meeting above the grey fog under the watchful eye of The Fool.</p>
+            
+            <div class="fame-grid">
+                <div class="fame-card">
+                    <div class="fame-header">
+                        <div class="fame-title">The World</div>
+                        <span class="fame-badge">Seat: Bottom</span>
+                    </div>
+                    <div class="fame-meta">Mr. Fool's Direct Assistant | Seer Pathway</div>
+                    <p class="fame-achievement">Klein Moretti's legendary persona. Striking terror into high-sequence entities across the Five Seas as Gehrman Sparrow.</p>
+                </div>
+
+                <div class="fame-card">
+                    <div class="fame-header">
+                        <div class="fame-title">Miss Justice</div>
+                        <span class="fame-badge">Seat: Alpha</span>
+                    </div>
+                    <div class="fame-meta">Audrey Hall | Spectator Pathway</div>
+                    <p class="fame-achievement">The mental anchor of the club. Famously funded key campaigns and expertly guided team psychologies through heavy structural trauma.</p>
+                </div>
+
+                <div class="fame-card">
+                    <div class="fame-header">
+                        <div class="fame-title">Mr. Star</div>
+                        <span class="fame-badge">Seat: Corner</span>
+                    </div>
+                    <div class="fame-meta">Leonard Mitchell | Marauder/Death Ties</div>
+                    <p class="fame-achievement">Nighthawk operative carrying Pallez Zoroast within his consciousness. Provided deep insight into ancient history and Amon's movements.</p>
+                </div>
+
+                <div class="fame-card">
+                    <div class="fame-header">
+                        <div class="fame-title">Mr. Sun</div>
+                        <span class="fame-badge">Seat: Pure</span>
+                    </div>
+                    <div class="fame-meta">Derrick Berg | Bard Pathway</div>
+                    <p class="fame-achievement">The beacon from the Forsaken Land of God. Relayed lost divine history and led the physical liberation of the City of Silver.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hover-to-Play Video Showcase -->
+        <section id="media">
+            <h2>🎬 Historical Media Arena</h2>
+            <p>Move your cursor directly over the video playback element to trigger dynamic video rendering. Move away to pause.</p>
+            
+            <div class="video-showcase-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <video id="hoverVideo" loop muted playsinline src="fally.mp4"></video>
+                    </div>
+                    <div class="video-caption-bar">
+                        <h4>Official Animation Trailer Archive</h4>
+                        <p>Hover frame zone to read dynamic streaming assets seamlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Praise The Fool. Made by a fellow Curly-Haired Baboon. 🧐</p>
+    </footer>
+
+    <script>
+        // Updated data records including requested characters
+        const characterData = {
+            klein: {
+                name: "Klein Moretti",
+                identity: "The Fool / Leader of the Tarot Club",
+                pathway: "Seer Pathway (Sequence 0: The Fool)",
+                quote: "We are guardians, but also a bunch of miserable wretches that are constantly fighting against danger and madness.",
+                img: "https://i.ebayimg.com/00/s/MTQ0MFgxMDgw/z/aCEAAeSwigJobH7m/$_10.PNG"
+            },
+            evernight: {
+                name: "Evernight Goddess",
+                identity: "Amanises / Ruler of Success and Misfortune",
+                pathway: "Darkness Pathway (True Deity)",
+                quote: "The hidden history of the old world is buried deep. I offer peaceful sleep and concealment to those who wander.",
+                img: "ever.jpeg"
+            },
+            amon: {
+                name: "Amon",
+                identity: "God of Mischief / The Angel of Time",
+                pathway: "Marauder Pathway (Sequence 0: Error)",
+                quote: "What would you do if I adjusted your monocle right now? 🧐 Interesting... truly interesting.",
+                img: "amon.jpeg"
+            },
+            adam: {
+                name: "Adam",
+                identity: "The Visionary / Angel of Imagination",
+                pathway: "Spectator Pathway (Sequence 0: Visionary)",
+                quote: "Everything you see, hear, and feel is exactly as I envisioned it. History is merely a script waiting to be spoken.",
+                img: "adam.jpeg"
+            },
+            leonard: {
+                name: "Leonard Mitchell",
+                identity: "Mr. Star / Red Glove Captain",
+                pathway: "Sleepless Pathway (Sequence 5: Spirit Guide)",
+                quote: "I always knew I was the protagonist of my own poetic epic... until I met Klein and the old man in my head.",
+                img: "leo.jpeg"
+            },
+            audrey: {
+                name: "Audrey Hall",
+                identity: "Miss Justice / Noble Philanthropist",
+                pathway: "Spectator Pathway (Sequence 3: Dream Walker)",
+                quote: "Praise The Fool! Your adoration inspires my observation of the theater of mortal behavior.",
+                img: "aud.jpeg"
+            }
+        };
+
+        // Tab switcher engine logic
+        function switchCharacter(key, element) {
+            document.querySelectorAll('.char-tab-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            const target = characterData[key];
+            document.getElementById('charPortrait').src = target.img;
+            document.getElementById('charPortrait').alt = target.name;
+            document.getElementById('charName').innerText = target.name;
+            document.getElementById('charIdentity').innerText = target.identity;
+            document.getElementById('charPathway').innerText = target.pathway;
+            document.getElementById('charQuote').innerText = `"${target.quote}"`;
+        }
+
+        // Hover video listeners
+        const videoElement = document.getElementById('hoverVideo');
+        if (videoElement) {
+            videoElement.addEventListener('mouseenter', () => {
+                videoElement.play().catch(err => console.log("Context video stream protected."));
+            });
+            videoElement.addEventListener('mouseleave', () => {
+                videoElement.pause();
+            });
+        }
+
+        // Search trigger mock
+        document.getElementById('navSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                alert(`Search query for "${this.value}" intercepted by Amon. 🧐`);
+                this.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
